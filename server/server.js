@@ -25,7 +25,18 @@ const app = express();
 // Middleware
 // ================================
 
-app.use(cors());
+const corsOrigins = (process.env.CORS_ORIGIN || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+const corsOptions =
+  corsOrigins.length > 0
+    ? { origin: corsOrigins }
+    : process.env.NODE_ENV === "production"
+      ? { origin: false }
+      : undefined;
+
+app.use(cors(corsOptions));
 app.use(express.json());
 
 // ================================
