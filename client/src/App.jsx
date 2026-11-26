@@ -49,6 +49,10 @@ export default function App() {
         <Route path="/cart" element={<Cart />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/login" element={<Login />} />
+        <Route
+          path="/admin/login"
+          element={<Login adminOnly />}
+        />
         <Route path="/register" element={<Register />} />
         <Route path="/assistant" element={<Assistant />} />
         <Route path="/orders" element={<Orders />} />

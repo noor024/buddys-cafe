@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-import { loginUser } from "../api/api";
+import { loginAdmin, loginUser } from "../api/api";
 import { useAuth } from "../context/AuthContext";
 
-const Login = () => {
+const Login = ({ adminOnly = false }) => {
   const navigate = useNavigate();
 
   const { login } = useAuth();
@@ -39,7 +39,9 @@ const Login = () => {
     try {
       setLoading(true);
 
-      const data = await loginUser(formData);
+      const data = adminOnly
+        ? await loginAdmin(formData)
+        : await loginUser(formData);
 
       if (!data.token || !data.user) {
         throw new Error(
@@ -47,9 +49,19 @@ const Login = () => {
         );
       }
 
+      const expectedRole = adminOnly ? "ADMIN" : "USER";
+
+      if (data.user.role !== expectedRole) {
+        throw new Error(
+          adminOnly
+            ? "An administrator account is required."
+            : "Please use an administrator sign-in for this account."
+        );
+      }
+
       login(data.token, data.user);
 
-      navigate(data.user.role === "ADMIN" ? "/admin" : "/");
+      navigate(adminOnly ? "/admin" : "/");
     } catch (err) {
       setError(
         err.message ||
@@ -63,10 +75,12 @@ const Login = () => {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <h1>Welcome Back ☕</h1>
+        <h1>{adminOnly ? "Admin Sign In" : "Welcome Back ☕"}</h1>
 
         <p className="auth-subtitle">
-          Login to your Buddy Cafe account
+          {adminOnly
+            ? "Sign in to manage Buddy Cafe"
+            : "Login to your Buddy Cafe account"}
         </p>
 
         {error && (
@@ -119,12 +133,18 @@ const Login = () => {
           </button>
         </form>
 
-        <p className="auth-footer">
-          Don't have an account?{" "}
-          <Link to="/register">
-            Register
-          </Link>
-        </p>
+        {adminOnly ? (
+          <p className="auth-footer">
+            <Link to="/">Back to Buddy Cafe</Link>
+          </p>
+        ) : (
+          <p className="auth-footer">
+            Don't have an account?{" "}
+            <Link to="/register">
+              Register
+            </Link>
+          </p>
+        )}
       </div>
     </div>
   );

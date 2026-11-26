@@ -123,15 +123,12 @@ router.post("/register", async (req, res) => {
 
 // ========================================
 // POST /api/auth/login
+// Customer sign-in
 // ========================================
 
-router.post("/login", async (req, res) => {
+const loginForRole = (requiredRole) => async (req, res) => {
   try {
     const { email, password } = req.body;
-
-    // -----------------------------
-    // Validation
-    // -----------------------------
 
     if (!email || !password) {
       return res.status(400).json({
@@ -141,49 +138,23 @@ router.post("/login", async (req, res) => {
     }
 
     const normalizedEmail = email.trim().toLowerCase();
-
     const db = getDB();
-
-    // -----------------------------
-    // Find user
-    // -----------------------------
-
     const user = await db.orm.public.User.first({
       email: normalizedEmail,
     });
 
-    if (!user) {
+    const passwordMatch = user
+      ? await bcrypt.compare(password, user.password)
+      : false;
+
+    if (!user || !passwordMatch || user.role !== requiredRole) {
       return res.status(401).json({
         success: false,
         message: "Invalid email or password",
       });
     }
-
-    // -----------------------------
-    // Compare password
-    // -----------------------------
-
-    const passwordMatch = await bcrypt.compare(
-      password,
-      user.password
-    );
-
-    if (!passwordMatch) {
-      return res.status(401).json({
-        success: false,
-        message: "Invalid email or password",
-      });
-    }
-
-    // -----------------------------
-    // Generate JWT
-    // -----------------------------
 
     const token = generateToken(user);
-
-    // -----------------------------
-    // Response
-    // -----------------------------
 
     return res.status(200).json({
       success: true,
@@ -209,7 +180,10 @@ router.post("/login", async (req, res) => {
           : undefined,
     });
   }
-});
+};
+
+router.post("/login", loginForRole("USER"));
+router.post("/admin/login", loginForRole("ADMIN"));
 
 // ========================================
 // GET /api/auth/me

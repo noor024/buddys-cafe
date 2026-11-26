@@ -52,6 +52,13 @@ export const loginUser = async (userData) => {
   });
 };
 
+export const loginAdmin = async (userData) => {
+  return apiRequest("/auth/admin/login", {
+    method: "POST",
+    body: JSON.stringify(userData),
+  });
+};
+
 // Get current logged-in user
 export const getCurrentUser = async (token) => {
   return apiRequest("/auth/me", {

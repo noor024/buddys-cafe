@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, Navigate } from "react-router-dom";
 import { apiRequest } from "../api/api";
 import { useAuth } from "../context/AuthContext";
 import {
@@ -611,12 +612,17 @@ const Admin = () => {
     );
   }
 
+  if (!token || !user) {
+    return <Navigate to="/admin/login" replace />;
+  }
+
   if (user?.role !== "ADMIN") {
     return (
       <div style={styles.denied}>
         <ShieldAlert size={55} color="#b45309" />
         <h2>Access Denied</h2>
         <p>Sign in with an administrator account to access this page.</p>
+        <Link to="/admin/login">Admin sign in</Link>
       </div>
     );
   }
