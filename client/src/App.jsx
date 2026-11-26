@@ -15,7 +15,7 @@ import Checkout from "./pages/Checkout";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Assistant from "./pages/Assistant";
-import Admin from "./pages/Admin";
+import Admin from "./pages/admin";
 import Orders from "./pages/Orders";
 
 function NotFound() {
