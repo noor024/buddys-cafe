@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Clock3, Mail, MapPin, Phone } from "lucide-react";
+import { Clock3, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import SectionTitle from "../components/SectionTitle";
 import { apiRequest } from "../api/api";
+import { contactDetails } from "../data/contact";
 
 const CAFE_ADDRESS =
   "Govind Vatika, Integral University, 231, Lucknow, Uttar Pradesh 226026";
@@ -43,11 +44,12 @@ export default function Contact() {
       <section className="page-banner"><div className="container"><span className="eyebrow light">GET IN TOUCH</span><h1>Contact Buddy Cafe</h1><p>Come by, call or send us a message.</p></div></section>
       <section className="section"><div className="container contact-grid">
         <div>
-          <SectionTitle title="We'd love to hear from you" text="The contact details below should be verified with the café before the website goes live." />
+          <SectionTitle title="We'd love to hear from you" text="Call, email, or follow us on Instagram." />
           <div className="contact-list">
             <div><MapPin /><div><b>Address</b><p>{CAFE_ADDRESS}</p></div></div>
-            <div><Phone /><div><b>Phone</b><p>Phone number to be verified</p></div></div>
-            <div><Mail /><div><b>Email</b><p>Email address to be verified</p></div></div>
+            <div><Phone /><div><b>Phone</b><p><a className="contact-link" href={`tel:${contactDetails.phone}`}>{contactDetails.phone}</a></p></div></div>
+            <div><Mail /><div><b>Email</b><p><a className="contact-link" href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a></p></div></div>
+            <div><Instagram /><div><b>Instagram</b><p><a className="contact-link" href={contactDetails.instagramUrl} target="_blank" rel="noopener noreferrer">{contactDetails.instagramHandle}</a></p></div></div>
             <div><Clock3 /><div><b>Opening hours</b><p>Hours to be verified</p></div></div>
           </div>
           <div className="contact-map">

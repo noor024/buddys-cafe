@@ -14,4 +14,4 @@ client/dist/
 .cursor/
 .devin/
 postman/globals/workspace.globals.yaml
-/server/{
+/server/[{]

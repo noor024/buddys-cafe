@@ -133,6 +133,7 @@ img { max-width: 100%; display: block; }
 .contact-list > div { display: flex; gap: 14px; }
 .contact-list svg { color: var(--gold); flex: 0 0 auto; }
 .contact-list p { margin: 5px 0 0; color: var(--muted); line-height: 1.6; }
+.contact-list .contact-link { color: var(--brown-2); text-decoration: underline; text-underline-offset: 3px; }
 .contact-map { display: grid; gap: 14px; margin-top: 28px; }
 .contact-map iframe { display: block; width: 100%; height: 320px; border: 0; border-radius: 16px; }
 .contact-map .btn { justify-self: start; }
