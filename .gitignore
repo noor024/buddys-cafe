@@ -1,0 +1,17 @@
+node_modules/
+**/node_modules/
+.env
+.env.*
+!.env.example
+dist/
+build/
+client/dist/
+*.log
+.DS_Store
+.vscode/
+.agents/
+.claude/
+.cursor/
+.devin/
+postman/globals/workspace.globals.yaml
+/server/{
